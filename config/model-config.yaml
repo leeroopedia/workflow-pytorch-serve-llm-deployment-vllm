@@ -1,0 +1,31 @@
+# Default model configuration for TorchServe vLLM deployment.
+#
+# This config is used when launching via the LLM launcher without
+# specifying individual CLI flags. Edit this file to customize the
+# default deployment behavior.
+#
+# For per-model overrides, see the examples in config/examples/.
+
+# -- TorchServe frontend parameters --
+minWorkers: 1
+maxWorkers: 1
+batchSize: 1
+maxBatchDelay: 100
+responseTimeout: 1200
+startupTimeout: 1200
+deviceType: "gpu"
+asyncCommunication: true
+
+# -- Handler configuration --
+handler:
+  # HuggingFace model ID or local path to model weights
+  model_path: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+
+  # vLLM engine configuration
+  # See: https://docs.vllm.ai/en/latest/models/engine_args.html
+  vllm_engine_config:
+    max_num_seqs: 256        # Maximum concurrent sequences
+    max_model_len: null      # null = use model's native context length
+    tensor_parallel_size: 1  # Number of GPUs for tensor parallelism
+    served_model_name:
+      - "meta-llama/Meta-Llama-3.1-8B-Instruct"
